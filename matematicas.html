@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colección de Matemáticas (6.°–11.°) — próximamente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="contenedor">
+    <a class="nav-marca" href="index.html"><span class="punto"></span> Estadística y Probabilidad</a>
+    <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+    <ul class="nav-enlaces">
+      <li><a href="index.html#coleccion">La colección</a></li>
+      <li><a href="tomo1.html">Tomo 1</a></li>
+      <li><a href="tomo2.html">Tomo 2</a></li>
+      <li><a href="tomo3.html">Tomo 3</a></li>
+      <li><a href="matematicas.html" class="activo">Matemáticas</a></li>
+      <li><a href="index.html#autor">Sobre el autor</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="contenedor">
+    <span class="pildora">En construcción</span>
+    <h1>Colección de Matemáticas, de 6.° a 11.°</h1>
+    <p class="subtitulo">Un nuevo libro, hermano de «Estadística y Probabilidad», que cubrirá aritmética, álgebra, trigonometría, cálculo, estadística y geometría para todo el bachillerato — con un estilo editorial moderno propio.</p>
+  </div>
+</header>
+
+<section>
+  <div class="contenedor">
+    <div class="rejilla-tomos" style="grid-template-columns:repeat(3,1fr)">
+      <article class="tarjeta-tomo" style="--acento:#534AB7;--acento-claro:#EEEDFE;--acento-texto:#3C3489">
+        <div class="cuerpo"><h3 style="font-size:18px">Misma estructura</h3><p>Unidades, edición del estudiante y del docente, laboratorio en Python y presentaciones de clase, igual que en Estadística y Probabilidad.</p></div>
+      </article>
+      <article class="tarjeta-tomo" style="--acento:#0F7A5F;--acento-claro:#E1F5EE;--acento-texto:#085041">
+        <div class="cuerpo"><h3 style="font-size:18px">Seis ramas</h3><p>Aritmética, álgebra, trigonometría, cálculo, estadística y geometría, de grado 6.° a 11.°.</p></div>
+      </article>
+      <article class="tarjeta-tomo" style="--acento:#EF9F27;--acento-claro:#FAEEDA;--acento-texto:#633806">
+        <div class="cuerpo"><h3 style="font-size:18px">Estilo propio</h3><p>Diseño editorial moderno, distinto al de Estadística y Probabilidad, para distinguir cada colección.</p></div>
+      </article>
+    </div>
+
+    <p class="aviso" style="max-width:720px;margin:48px auto 0">📌 Esta página se actualizará a medida que avancen las unidades. Mientras tanto, puedes volver a <a href="index.html">la página de inicio</a> o explorar los tres tomos ya publicados de <a href="tomo1.html">Estadística y Probabilidad</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <div class="pie-linea">
+      <span>© <span id="anio"></span> César Yesid Barahona Rodríguez</span>
+      <span><a href="index.html">← Volver al inicio</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
