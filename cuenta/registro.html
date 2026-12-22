@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registro de docentes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#534AB7">
+<link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar"></header>
+<main id="main" class="wrap">
+<div class="authbox" id="box" style="max-width:680px">
+  <h1>Registro de docentes</h1>
+  <p class="lead">Completa tus datos. Después de confirmar tu correo, el administrador revisa la solicitud y te da acceso al material del docente.</p>
+  <form class="f" id="f" novalidate>
+    <label>Nombre completo<input id="nombre" autocomplete="name" required maxlength="120"></label>
+    <label>Correo<input type="email" id="email" autocomplete="email" required><span class="hint">De preferencia, tu correo institucional.</span></label>
+    <div class="row">
+      <label>Contraseña<span class="pwd"><input type="password" id="clave" autocomplete="new-password" required><button type="button" aria-pressed="false">Ver</button></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><span class="hint">Mínimo 8 caracteres, con letras y números.</span></label>
+      <label>Repite la contraseña<span class="pwd"><input type="password" id="clave2" autocomplete="new-password" required><button type="button" aria-pressed="false">Ver</button></span></label>
+    </div>
+    <label>Institución educativa<input id="institucion" required maxlength="160" placeholder="Ej.: IED Puerto Libre"></label>
+    <div class="row">
+      <label>Municipio<input id="municipio" required maxlength="80"></label>
+      <label>Departamento<select id="departamento" required><option value="">Elige…</option><option>Amazonas</option><option>Antioquia</option><option>Arauca</option><option>Atlántico</option><option>Bogotá D. C.</option><option>Bolívar</option><option>Boyacá</option><option>Caldas</option><option>Caquetá</option><option>Casanare</option><option>Cauca</option><option>Cesar</option><option>Chocó</option><option>Córdoba</option><option>Cundinamarca</option><option>Guainía</option><option>Guaviare</option><option>Huila</option><option>La Guajira</option><option>Magdalena</option><option>Meta</option><option>Nariño</option><option>Norte de Santander</option><option>Putumayo</option><option>Quindío</option><option>Risaralda</option><option>San Andrés y Providencia</option><option>Santander</option><option>Sucre</option><option>Tolima</option><option>Valle del Cauca</option><option>Vaupés</option><option>Vichada</option><option>Fuera de Colombia</option></select></label>
+    </div>
+    <div class="row">
+      <label>Cargo<select id="cargo" required><option value="">Elige…</option><option>Docente de aula</option><option>Directivo docente</option><option>Docente universitario</option><option>Docente en formación</option><option>Otro</option></select></label>
+      <label>Áreas que enseñas<input id="areas" maxlength="160" placeholder="Matemáticas, estadística…"></label>
+    </div>
+    <fieldset style="border:1px solid var(--line);border-radius:10px;padding:10px 12px"><legend style="font-weight:700;font-size:14px">Grados en los que enseñas</legend><div style="display:flex;flex-wrap:wrap;gap:6px 16px"><label class="chk"><input type="checkbox" name="g" value="6.°"> 6.°</label><label class="chk"><input type="checkbox" name="g" value="7.°"> 7.°</label><label class="chk"><input type="checkbox" name="g" value="8.°"> 8.°</label><label class="chk"><input type="checkbox" name="g" value="9.°"> 9.°</label><label class="chk"><input type="checkbox" name="g" value="10.°"> 10.°</label><label class="chk"><input type="checkbox" name="g" value="11.°"> 11.°</label><label class="chk"><input type="checkbox" name="g" value="Universidad"> Universidad</label></div></fieldset>
+    <label>Teléfono (opcional)<input id="telefono" type="tel" autocomplete="tel" maxlength="30"></label>
+    <label>¿Para qué usarás el material? (opcional)<textarea id="mensaje" rows="3" maxlength="600"></textarea></label>
+    <label class="chk"><input type="checkbox" id="acepto" required> <span>Leí y acepto la <a href="../privacidad.html" target="_blank" rel="noopener">política de tratamiento de datos personales</a> (Ley 1581 de 2012).</span></label>
+    <label class="chk"><input type="checkbox" id="uso" required> <span>Usaré el material del docente con fines educativos y no lo publicaré ni lo compartiré con estudiantes.</span></label>
+    <button class="btn m" type="submit">Enviar solicitud</button>
+  </form>
+  <div id="m" class="msg"></div>
+  <div class="links"><a href="ingresar.html">Ya tengo cuenta</a><a href="../#/">Volver al inicio</a></div>
+</div>
+</main>
+<footer class="foot"></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/vendor/supabase-2.115.0.js"></script>
+<script src="../assets/cuenta.js"></script>
+<script>
+(function(){var K=Cuenta;K.marco("docente");if(!K.listo){K.sinConfigurar(document.getElementById("main"));return}
+K.verClave();K.medidor(K.$("#clave"),K.$("#mt"));var f=K.$("#f"),m=K.$("#m");
+f.onsubmit=async function(e){e.preventDefault();var v=function(id){return K.$("#"+id).value.trim()};
+var falta=["nombre","email","institucion","municipio","departamento","cargo"].filter(function(id){return!v(id)});
+if(falta.length){K.aviso(m,"Completa los campos obligatorios.");K.$("#"+falta[0]).focus();return}
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))){K.aviso(m,"El correo no es válido.");return}
+var c=K.$("#clave").value;if(!K.claveValida(c)){K.aviso(m,"La contraseña debe tener al menos 8 caracteres, con letras y números.");return}
+if(c!==K.$("#clave2").value){K.aviso(m,"Las contraseñas no coinciden.");return}
+if(!K.$("#acepto").checked||!K.$("#uso").checked){K.aviso(m,"Debes aceptar la política de datos y el uso educativo del material.");return}
+var g=K.$$("input[name=g]:checked").map(function(x){return x.value}).join(", ");
+var b=f.querySelector("button[type=submit]");K.cargando(b,true,"Enviando…");
+var r=await K.sb.auth.signUp({email:v("email"),password:c,options:{emailRedirectTo:K.abs("cuenta/ingresar.html"),
+ data:{nombre:v("nombre"),institucion:v("institucion"),municipio:v("municipio"),departamento:v("departamento"),cargo:v("cargo"),areas:v("areas"),grados:g,telefono:v("telefono"),mensaje:v("mensaje"),acepto_datos:true}}});
+K.cargando(b,false);if(r.error){K.aviso(m,K.traducir(r.error));return}
+if(r.data&&r.data.user&&r.data.user.identities&&r.data.user.identities.length===0){K.aviso(m,"Ese correo ya está registrado. <a href=\"ingresar.html\">Ingresa</a> o usa «Olvidé mi contraseña».");return}
+f.classList.add("hide");K.aviso(m,"<b>¡Solicitud enviada!</b> Te enviamos un correo a <b>"+K.esc(v("email"))+"</b>. Ábrelo y pulsa el enlace para confirmar tu dirección (revisa también la carpeta de spam). Luego el administrador revisará tu solicitud.",true)}})();
+</script>
+</body>
+</html>

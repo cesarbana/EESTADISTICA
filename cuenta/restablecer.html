@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nueva contraseña</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#534AB7">
+<link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar"></header>
+<main id="main" class="wrap">
+<div class="authbox">
+  <h1>Crea tu nueva contraseña</h1>
+  <p class="lead" id="lead">Comprobando el enlace…</p>
+  <form class="f hide" id="f" novalidate>
+    <label>Nueva contraseña<span class="pwd"><input type="password" id="clave" autocomplete="new-password" required><button type="button" aria-pressed="false">Ver</button></span><span class="meter" aria-hidden="true"><i id="mt"></i></span><span class="hint">Mínimo 8 caracteres, con letras y números.</span></label>
+    <label>Repítela<span class="pwd"><input type="password" id="clave2" autocomplete="new-password" required><button type="button" aria-pressed="false">Ver</button></span></label>
+    <button class="btn m" type="submit">Guardar contraseña</button>
+  </form>
+  <div id="m" class="msg"></div>
+  <div class="links"><a href="olvide.html">Pedir otro enlace</a><a href="ingresar.html">Ingresar</a></div>
+</div>
+</main>
+<footer class="foot"></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/vendor/supabase-2.115.0.js"></script>
+<script src="../assets/cuenta.js"></script>
+<script>
+(function(){var K=Cuenta;K.marco("docente");if(!K.listo){K.sinConfigurar(document.getElementById("main"));return}
+K.verClave();K.medidor(K.$("#clave"),K.$("#mt"));var f=K.$("#f"),m=K.$("#m"),lead=K.$("#lead"),ok=false;
+function abrir(){if(ok)return;ok=true;lead.textContent="Escribe la nueva contraseña dos veces.";f.classList.remove("hide")}
+K.sb.auth.onAuthStateChange(function(ev,s){if(ev==="PASSWORD_RECOVERY"||(s&&ev==="SIGNED_IN"))abrir()});
+var h=location.hash;if(/error_description=/.test(h)){lead.textContent="";K.aviso(m,K.traducir(decodeURIComponent((h.match(/error_description=([^&]*)/)||[])[1]||"").replace(/\+/g," ")));return}
+setTimeout(async function(){var s=await K.sesion();if(s)abrir();else if(!ok){lead.textContent="";K.aviso(m,"Este enlace venció o ya se usó. <a href=\"olvide.html\">Pide uno nuevo</a>.")}},1500);
+f.onsubmit=async function(e){e.preventDefault();var c=K.$("#clave").value;
+if(!K.claveValida(c)){K.aviso(m,"La contraseña debe tener al menos 8 caracteres, con letras y números.");return}
+if(c!==K.$("#clave2").value){K.aviso(m,"Las contraseñas no coinciden.");return}
+var b=f.querySelector("button[type=submit]");K.cargando(b,true,"Guardando…");var r=await K.sb.auth.updateUser({password:c});K.cargando(b,false);
+if(r.error){K.aviso(m,K.traducir(r.error));return}
+f.classList.add("hide");lead.textContent="";K.aviso(m,"Listo: tu contraseña quedó cambiada. <a href=\""+K.ROOT+"docente/\">Ir a la zona docente</a>.",true)}})();
+</script>
+</body>
+</html>

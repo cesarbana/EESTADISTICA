@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Matemáticas, Estadística y Geometría · 6.° a 11.°</title>
-<meta name="description" content="Guías, laboratorios, bancos de ejercicios, simulacros y tomos completos de Matemáticas, Estadística y Geometría para los grados 6.° a 11.° de secundaria.">
-<meta property="og:title" content="Matemáticas, Estadística y Geometría · 6.° a 11.°">
-<meta property="og:description" content="Material de estudio por grado: guías, laboratorios, ejercicios y simulacros.">
+<title>Matemáticas y Estadística · 6.° a 11.°</title>
+<meta name="description" content="Libros de Estadística y Probabilidad, guías de Matemáticas, Estadística y Geometría por grado, presentaciones, cuadernos de Python, simuladores y simulacros tipo Saber 11 para 6.° a 11.°.">
+<meta property="og:title" content="Matemáticas y Estadística · 6.° a 11.°">
+<meta property="og:description" content="Libros, guías por grado, simuladores y simulacros tipo Saber 11. Zona protegida para docentes.">
 <meta property="og:locale" content="es_CO">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232F4B7C'/%3E%3Cpath d='M7 24 16 7l9 17z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='7' r='2.4' fill='%23C4462D'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#534AB7">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -17,14 +20,27 @@
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="bar">
   <div class="wrap bar-in">
-    <a class="brand" href="#/" aria-label="Inicio"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M7 24 16 7l9 17z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="7" r="2.4" fill="#C4462D"/></svg><span>Matemáticas 6.° a 11.°</span></a>
-    <nav class="gnav" id="gnav" aria-label="Grados"></nav>
+    <a class="brand" href="#/" aria-label="Inicio"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M7 24 16 7l9 17z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="7" r="2.4" fill="#C4462D"/></svg><span>Matemáticas y Estadística</span></a>
+    <nav class="mnav" aria-label="Secciones">
+      <a href="#/estadistica" data-r="est">Estadística</a>
+      <a href="#/grados" data-r="gr">Por grado</a>
+      <a href="#/simuladores" data-r="sim">Simuladores</a>
+      <a href="#/simulacros" data-r="sq">Simulacros</a>
+    </nav>
+    <a class="acc" href="docente/">Zona docente</a>
     <button class="icon" id="theme" type="button" aria-label="Cambiar tema claro u oscuro" title="Tema">Tema</button>
   </div>
 </header>
-<main id="main" class="wrap"></main>
-<footer class="foot"><div class="wrap">Material de estudio · Área de Matemáticas. Los archivos se abren en Google Drive. Tu avance se guarda solo en este navegador.</div></footer>
+<main id="main" class="wrap" tabindex="-1"></main>
+<dialog class="viewer" id="viewer" aria-labelledby="vtitle">
+  <div class="vhead"><b id="vtitle">Documento</b><a class="btn" id="vout" target="_blank" rel="noopener" style="--c:var(--eyp)">Abrir aparte</a><button class="icon" id="vclose" type="button">Cerrar</button></div>
+  <iframe id="vframe" title="Visor de documentos" src="about:blank" allow="autoplay"></iframe>
+</dialog>
+<footer class="foot"><div class="wrap"><span>© 2026 César Barahona · Material del estudiante con licencia CC BY 4.0. Los archivos se abren desde Google Drive; tu avance se guarda solo en este navegador.</span><span><a href="privacidad.html">Tratamiento de datos</a> · <a href="#/acerca">Acerca</a></span></div></footer>
 <script src="assets/data.js"></script>
+<script src="assets/estadistica.js"></script>
+<script src="assets/simulacros.js"></script>
+<script src="assets/sims.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

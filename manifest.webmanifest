@@ -1,0 +1,15 @@
+{
+  "name": "Matemáticas y Estadística · 6.° a 11.°",
+  "short_name": "Mat y Est",
+  "description": "Libros, guías por grado, simuladores y simulacros tipo Saber 11.",
+  "lang": "es-CO",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF8F3",
+  "theme_color": "#534AB7",
+  "icons": [
+    { "src": "assets/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

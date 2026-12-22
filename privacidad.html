@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tratamiento de datos personales</title>
+<meta name="theme-color" content="#534AB7">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>.legal{max-width:760px}.legal h2{font-size:21px;margin:26px 0 8px}.legal li{margin:4px 0}</style>
+</head>
+<body data-root="./">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar"></header>
+<main id="main" class="wrap legal">
+<div class="crumb"><a href="./#/">Inicio</a> / Tratamiento de datos</div>
+<h1 style="font-size:clamp(26px,4vw,36px)">Política de tratamiento de datos personales</h1>
+<p style="color:var(--muted)">Zona docente del sitio «Matemáticas y Estadística · 6.° a 11.°». Vigente desde diciembre de 2026.</p>
+
+<h2>1. Responsable</h2>
+<p><span data-c="AUTOR">César Barahona</span>, autor del material. Contacto: <a data-c="CONTACTO" href="mailto:cesarbana@gmail.com">cesarbana@gmail.com</a>.</p>
+
+<h2>2. Marco legal</h2>
+<p>Esta política sigue la Ley 1581 de 2012 y sus decretos reglamentarios, que regulan la protección de datos personales en Colombia.</p>
+
+<h2>3. Qué datos se recogen</h2>
+<ul>
+<li>Al registrarte en la zona docente: nombre, correo, contraseña (se guarda cifrada; nadie puede leerla), institución, municipio, departamento, cargo, áreas, grados y, si quieres, teléfono y un mensaje.</li>
+<li>Mientras usas la zona docente: fecha de registro, último ingreso y qué materiales abres.</li>
+<li>Las páginas del estudiante no piden datos. Tu avance y el tema claro u oscuro se guardan solo en tu navegador.</li>
+</ul>
+
+<h2>4. Para qué se usan</h2>
+<ul>
+<li>Verificar que eres docente y darte acceso al material del docente.</li>
+<li>Enviarte correos sobre tu cuenta: confirmación, cambio de contraseña y aprobación.</li>
+<li>Conocer, de forma general, qué materiales se usan y en qué regiones, para mejorarlos.</li>
+</ul>
+<p>Tus datos no se venden ni se comparten con terceros con fines comerciales.</p>
+
+<h2>5. Dónde se guardan</h2>
+<p>Las cuentas y el material del docente se guardan en Supabase, un servicio en la nube que actúa como encargado del tratamiento. Sus servidores pueden estar fuera de Colombia. Al registrarte, autorizas esa transmisión, que se hace con medidas de seguridad: conexión cifrada, contraseñas cifradas y acceso restringido.</p>
+
+<h2>6. Tus derechos</h2>
+<ul>
+<li>Conocer, actualizar y rectificar tus datos. Puedes corregir la mayoría desde «Mi cuenta».</li>
+<li>Pedir prueba de la autorización que diste.</li>
+<li>Saber cómo se han usado tus datos.</li>
+<li>Revocar la autorización y pedir que se borren tus datos, cuando no haya un deber legal de conservarlos.</li>
+<li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li>
+</ul>
+
+<h2>7. Cómo ejercerlos</h2>
+<p>Escribe a <a data-c="CONTACTO" href="mailto:cesarbana@gmail.com">cesarbana@gmail.com</a> desde el correo registrado, con el asunto «Datos personales». Las consultas se responden en un máximo de 10 días hábiles y los reclamos en un máximo de 15 días hábiles, según la Ley 1581 de 2012.</p>
+
+<h2>8. Menores de edad</h2>
+<p>La zona docente es solo para personas adultas que ejercen la docencia. Los estudiantes usan el material público sin registrarse.</p>
+
+<h2>9. Cambios</h2>
+<p>Si esta política cambia, se publicará aquí con su nueva fecha.</p>
+</main>
+<footer class="foot"></footer>
+<script src="assets/config.js"></script>
+<script src="assets/cuenta.js"></script>
+<script>
+Cuenta.marco();
+document.querySelectorAll("[data-c]").forEach(function (el) {
+  var v = (window.CONFIG || {})[el.dataset.c]; if (!v) return;
+  el.textContent = v; if (el.tagName === "A") el.href = "mailto:" + v;
+});
+</script>
+</body>
+</html>

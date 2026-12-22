@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingresar · Zona docente</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#534AB7">
+<link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar"></header>
+<main id="main" class="wrap">
+<div class="authbox" id="box">
+  <h1>Ingresar</h1>
+  <p class="lead">Zona docente: libros con respuestas, presentaciones editables y material de apoyo.</p>
+  <div id="conf" class="msg"></div>
+  <form class="f" id="f" novalidate>
+    <label>Correo<input type="email" id="email" autocomplete="email" required></label>
+    <label>Contraseña<span class="pwd"><input type="password" id="clave" autocomplete="current-password" required><button type="button" aria-pressed="false">Ver</button></span></label>
+    <button class="btn m" type="submit">Ingresar</button>
+  </form>
+  <div id="m" class="msg"></div>
+  <div class="links"><a href="olvide.html">Olvidé mi contraseña</a><a href="registro.html">¿Eres docente? Regístrate</a></div>
+</div>
+</main>
+<footer class="foot"></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/vendor/supabase-2.115.0.js"></script>
+<script src="../assets/cuenta.js"></script>
+<script>
+(async function(){var K=Cuenta;K.marco("docente");if(!K.listo){K.sinConfigurar(document.getElementById("main"));return}
+K.verClave();var f=K.$("#f"),m=K.$("#m");
+var h=location.hash;if(/type=signup|type=email/.test(h)){K.aviso(K.$("#conf"),"¡Correo confirmado! Ya puedes ingresar. Si tu cuenta aún está en revisión, te avisaremos cuando el administrador la apruebe.",true)}
+if(/error_description=/.test(h)){K.aviso(K.$("#conf"),K.traducir(decodeURIComponent((h.match(/error_description=([^&]*)/)||[])[1]||"").replace(/\+/g," ")),false)}
+async function ir(){var p=await K.perfil();if(p&&p.rol==="admin"&&p.estado==="aprobado")location.href=K.ROOT+"admin/";else location.href=K.ROOT+"docente/"}
+var s=await K.sesion();if(s&&!/type=signup/.test(h)){ir();return}
+f.onsubmit=async function(e){e.preventDefault();var b=f.querySelector("button[type=submit]");var em=K.$("#email").value.trim(),cl=K.$("#clave").value;
+if(!em||!cl){K.aviso(m,"Escribe tu correo y tu contraseña.");return}
+K.cargando(b,true,"Ingresando…");var r=await K.sb.auth.signInWithPassword({email:em,password:cl});K.cargando(b,false);
+if(r.error){K.aviso(m,K.traducir(r.error));return}ir()}})();
+</script>
+</body>
+</html>
